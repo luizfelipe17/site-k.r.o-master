@@ -1,5 +1,5 @@
 import './footer.css'
-import { empresa, unidades, linkWhats } from "../../dados";
+import { empresa, unidades, linkWhats, linkEmail } from "../../dados";
 import logo from "../../img/otimizadas/logoKRO.webp"
 
 function Footer() {
@@ -15,6 +15,7 @@ function Footer() {
                         <a href={linkWhats(unidade.whats)} target="_blank" rel="noopener noreferrer">
                             WhatsApp {unidade.whatsTexto}
                         </a>
+                        <a className="footer-email" href={linkEmail(unidade.email)}>{unidade.email}</a>
                     </div>
                 ))}
 

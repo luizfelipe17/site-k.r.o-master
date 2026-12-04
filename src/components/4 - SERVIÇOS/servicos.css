@@ -1,72 +1,215 @@
 .servicos {
-  padding-bottom: var(--espaco-secao);
-  scroll-margin-top: 40px;
+  padding: 100px 5%;
+  color: #000000;
+}
+
+.servicos h2,
+.servicos h3 {
+  font-family: 'Josefin Sans Light', var(--titulo);
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.servicos > h2 {
+  margin-bottom: 50px;
+  font-size: 3.1rem;
+  text-align: center;
 }
 
 .servico {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 6vw, 88px);
-  margin-top: clamp(48px, 6vw, 80px);
+  display: flex;
+  align-items: center;
+  gap: 150px;
+  max-width: 1300px;
+  margin: 70px auto;
 }
 
-.servicos > h2 + .servico {
-  margin-top: clamp(28px, 3vw, 44px);
-}
-
-/* A foto acompanha a altura da lista ao lado */
+.servico-texto,
 .servico-imagem {
-  width: 100%;
-  height: 100%;
-  min-height: 420px;
-  object-fit: cover;
-  border-radius: var(--raio);
+  flex: 1;
+  min-width: 0;
 }
 
-/* A foto troca de lado a cada serviço; no celular vem sempre primeiro */
-.servico:nth-of-type(odd) .servico-imagem {
+.foto-direita .servico-imagem {
   order: 2;
 }
 
-.servico-texto {
-  align-self: center;
-  padding-block: 12px;
+.servico-texto h3 {
+  margin-bottom: 25px;
+  font-size: 2rem;
 }
 
 .servico-texto ul {
-  margin-top: 22px;
+  padding-right: 50px;
 }
 
 .servico-texto li {
   display: flex;
-  gap: 12px;
-  line-height: 1.45;
-}
-
-.servico-texto li + li {
-  margin-top: 11px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-align: start;
 }
 
 .servico-texto li svg {
-  margin-top: 5px;
-  color: var(--ardosia-clara);
+  min-width: 16px;
+  margin-top: 3px;
+  margin-right: 12px;
+  color: var(--ardosia);
+}
+
+.servico-imagem {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.servico-imagem img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: brightness(90%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.servico-imagem:hover img {
+  transform: scale(1.05);
+  filter: brightness(100%);
 }
 
 .servico-texto .botao {
-  margin-top: 30px;
+  margin-top: 18px;
 }
 
-@media (max-width: 800px) {
-  .servico {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+@media (max-width: 1024px) {
+  .servicos {
+    padding: 80px 4%;
   }
 
-  .servico .servico-imagem,
-  .servico:nth-of-type(odd) .servico-imagem {
+  .servicos > h2 {
+    margin-bottom: 45px;
+    font-size: 2.3rem;
+  }
+
+  .servico {
+    gap: 40px;
+    margin-block: 60px;
+  }
+
+  .servico-texto h3 {
+    font-size: 1.7rem;
+  }
+
+  .servico-texto li {
+    font-size: 0.95rem;
+  }
+
+  .servico-imagem img {
+    height: 320px;
+  }
+}
+
+@media (max-width: 880px) {
+  .servicos {
+    padding: 80px 15px;
+  }
+
+  .servicos > h2 {
+    margin-bottom: 35px;
+    padding: 0 10px;
+    font-size: 2rem;
+  }
+
+  .servico {
+    gap: 35px;
+    margin-block: 50px;
+  }
+
+  .servico-texto {
+    text-align: center;
+  }
+
+  .servico-texto h3 {
+    margin: 0 20px 20px;
+    font-size: 1.6rem;
+  }
+
+  .servico-texto ul {
+    margin-left: 50px;
+  }
+
+  .servico-imagem img {
+    height: 280px;
+  }
+}
+
+/* No celular, a foto vem sempre antes da lista */
+@media (max-width: 768px) {
+  .servico {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .servico-texto,
+  .servico-imagem {
+    flex: none;
+  }
+
+  .foto-direita .servico-imagem {
     order: 0;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (max-width: 576px) {
+  .servicos {
+    padding: 80px 12px;
+  }
+
+  .servicos > h2 {
+    font-size: 1.8rem;
+  }
+
+  .servico {
+    margin-block: 45px;
+  }
+
+  .servico-texto h3 {
+    font-size: 1.5rem;
+  }
+
+  .servico-texto li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  .servico-imagem img {
+    height: 240px;
+  }
+}
+
+@media (max-width: 400px) {
+  .servicos {
+    padding: 30px 10px;
+  }
+
+  .servicos > h2 {
+    font-size: 1.7rem;
+  }
+
+  .servico-texto h3 {
+    font-size: 1.4rem;
+  }
+
+  .servico-texto li {
+    font-size: 0.85rem;
+  }
+
+  .servico-imagem img {
+    height: 200px;
   }
 }

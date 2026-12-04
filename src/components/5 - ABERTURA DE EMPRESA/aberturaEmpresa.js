@@ -1,7 +1,6 @@
 import './aberturaEmpresa.css'
-import { PiKeyThin, PiListChecksThin, PiUsersThreeThin, PiSignatureThin, PiMoneyWavyThin, PiEnvelopeSimpleThin, PiPhoneThin, PiIdentificationCardThin, PiFilesThin, PiFileTextThin, PiHandHeartThin, PiHouseLineThin, PiBriefcaseThin, PiBuildingsThin, PiUsersThin } from "react-icons/pi";
-import { FaWhatsapp } from "react-icons/fa";
-import { whatsPrincipal } from "../../dados";
+import { PiKeyThin, PiListChecksThin, PiUsersThreeThin, PiSignatureThin, PiMoneyWavyThin, PiEnvelopeSimpleThin, PiPhoneThin, PiIdentificationCardThin, PiFilesThin, PiFileTextThin, PiHandHeartThin, PiHouseLineThin, PiBriefcaseThin, PiBuildingsThin, PiUsersThin, PiCaretDoubleRightDuotone, PiArrowRight } from "react-icons/pi";
+import { unidades, linkWhats, whatsPrincipal } from "../../dados";
 import banner from "../../img/otimizadas/aberturaEmpresa-1920.webp"
 import bannerMenor from "../../img/otimizadas/aberturaEmpresa-1200.webp"
 
@@ -11,9 +10,13 @@ const tipos = [
     { Icone: PiUsersThin, sigla: "LTDA", nome: "Sociedade Limitada", socios: "Dois ou mais sócios" },
 ];
 
+const linkTipo = (sigla, nome) =>
+    linkWhats(unidades[0].whats, `Olá! Gostaria de abrir uma empresa do tipo ${sigla} (${nome}). Pode me ajudar?`);
+
 const listas = [
     {
         titulo: "Documentos pessoais",
+        Simbolo: PiIdentificationCardThin,
         itens: [
             { Icone: PiIdentificationCardThin, texto: "RG, CPF, CNH ou outro compatível" },
             { Icone: PiHouseLineThin, texto: "Comprovante de endereço residencial" },
@@ -25,6 +28,7 @@ const listas = [
     },
     {
         titulo: "Documentos da empresa",
+        Simbolo: PiBuildingsThin,
         itens: [
             { Icone: PiFilesThin, texto: "IPTU ou inscrição municipal" },
             { Icone: PiFileTextThin, texto: "Razão social da empresa" },
@@ -59,20 +63,23 @@ function AberturaEmpresa() {
                 <ul className="abertura-tipos">
                     {tipos.map(({ Icone, sigla, nome, socios }) => (
                         <li key={sigla}>
-                            <Icone size={52} aria-hidden="true" />
-                            <div>
-                                <h3>{sigla}</h3>
-                                <p>{nome}</p>
-                                <p className="abertura-socios">{socios}</p>
-                            </div>
+                            <Icone className="abertura-tipo-icone" aria-hidden="true" />
+                            <h3>{sigla}</h3>
+                            <p>{nome}</p>
+                            <p className="abertura-socios">{socios}</p>
+                            <a href={linkTipo(sigla, nome)} target="_blank" rel="noopener noreferrer">
+                                Abrir {sigla} <PiArrowRight size={20} aria-hidden="true" />
+                            </a>
                         </li>
                     ))}
                 </ul>
 
                 <div className="abertura-listas">
-                    {listas.map(({ titulo, itens }) => (
-                        <div key={titulo} data-reveal>
+                    {listas.map(({ titulo, Simbolo, itens }) => (
+                        <div key={titulo} className="abertura-lista" data-reveal>
+                            <Simbolo className="abertura-lista-simbolo" aria-hidden="true" />
                             <h3>{titulo}</h3>
+                            <p>{itens.length} itens</p>
                             <ul>
                                 {itens.map(({ Icone, texto }) => (
                                     <li key={texto}><Icone size={32} aria-hidden="true" /> {texto}</li>
@@ -80,13 +87,20 @@ function AberturaEmpresa() {
                             </ul>
                         </div>
                     ))}
-                </div>
 
-                <div className="abertura-observacao">
-                    <p>Todos os documentos podem ser cópias. Para orçamento de abertura de empresa, entre em contato pelo WhatsApp.</p>
-                    <a className="botao" href={whatsPrincipal} target="_blank" rel="noopener noreferrer">
-                        <FaWhatsapp size={20} aria-hidden="true" /> Pedir orçamento
-                    </a>
+                    <ul className="abertura-observacao">
+                        <li>
+                            <PiCaretDoubleRightDuotone aria-hidden="true" />
+                            <span>Todos os documentos podem ser cópias</span>
+                        </li>
+                        <li>
+                            <PiCaretDoubleRightDuotone aria-hidden="true" />
+                            <span>
+                                Orçamentos para abertura de empresa, favor entrar em contato
+                                via <a href={whatsPrincipal} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                            </span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>

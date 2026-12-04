@@ -34,8 +34,7 @@
 }
 
 .contato-dados a:hover span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--ardosia-clara);
 }
 
 .contato-dados a span {

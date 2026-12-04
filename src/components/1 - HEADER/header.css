@@ -1,9 +1,17 @@
+/* No topo da página: alto e transparente, sobre a foto.
+   Depois de rolar (.rolou): mais baixo e com fundo. */
 .header {
   position: fixed;
   inset: 0 0 auto;
+  height: var(--altura-header-topo);
+  color: var(--branco);
+  z-index: 1000;
+  transition: height 0.3s ease, background-color 0.3s ease;
+}
+
+.header.rolou {
   height: var(--altura-header);
   background: var(--ardosia);
-  z-index: 1000;
 }
 
 .header-conteudo {
@@ -15,26 +23,55 @@
 
 .header-logo img {
   width: auto;
+  height: 52px;
+  transition: height 0.3s ease;
+}
+
+.header.rolou .header-logo img {
   height: 42px;
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
 }
 
 .navButtons {
   display: flex;
-  gap: 34px;
+  gap: 28px;
 }
 
 .navButtons a {
-  padding: 10px 0 6px;
-  border-bottom: 1px solid transparent;
+  position: relative;
   color: var(--branco);
-  font-family: var(--titulo);
-  font-size: 1.0625rem;
+  font-family: var(--corpo);
+  font-size: 1rem;
+  line-height: normal;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: border-color 0.2s ease;
 }
 
-.navButtons a:hover {
-  border-bottom-color: var(--logo);
+.navButtons a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: var(--branco);
+  transition: width 0.4s ease;
+}
+
+/* A linha também fica marcando a seção em que a pessoa está */
+.navButtons a:hover::after,
+.navButtons a[aria-current]::after {
+  width: 70%;
+}
+
+.header-contato {
+  display: none;
 }
 
 .btn-menu {
@@ -42,24 +79,17 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  margin-right: -9px;
+  margin-right: -10px;
   background: none;
   border: none;
   cursor: pointer;
 }
 
-.icone,
-.icone::before,
-.icone::after {
-  display: block;
-  width: 28px;
-  height: 2px;
-  background: var(--branco);
-  transition: transform 0.25s ease, background-color 0.15s ease;
-}
-
+/* Duas linhas que se cruzam no X */
 .icone {
   position: relative;
+  width: 28px;
+  height: 10px;
 }
 
 .icone::before,
@@ -67,59 +97,92 @@
   content: "";
   position: absolute;
   left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--branco);
+  transition: transform 0.3s ease;
 }
 
 .icone::before {
-  transform: translateY(-8px);
+  top: 0;
 }
 
 .icone::after {
-  transform: translateY(8px);
+  bottom: 0;
 }
 
-.btn-menu.active .icone {
-  background: transparent;
+.menu-aberto .icone::before {
+  transform: translateY(4px) rotate(45deg);
 }
 
-.btn-menu.active .icone::before {
-  transform: rotate(45deg);
+.menu-aberto .icone::after {
+  transform: translateY(-4px) rotate(-45deg);
 }
 
-.btn-menu.active .icone::after {
-  transform: rotate(-45deg);
-}
-
-@media (max-width: 768px) {
+/* Mesma largura de TELA_LARGA em header.js */
+@media (max-width: 1060px) {
   .btn-menu {
     display: grid;
   }
 
-  .navButtons {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    max-height: calc(100vh - var(--altura-header));
-    overflow-y: auto;
-    padding: 4px clamp(20px, 5vw, 64px) 24px;
-    background: var(--ardosia);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  .header-logo,
+  .btn-menu {
+    position: relative;
+    z-index: 1;
   }
 
-  .navButtons.show {
+  /* O menu ocupa a tela inteira, por baixo do logo e do botão */
+  .header-menu {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    gap: 32px;
+    padding: calc(var(--altura-header-topo) + 16px) clamp(20px, 5vw, 64px) 32px;
+    background: var(--ardosia);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s;
+  }
+
+  .menu-aberto .header-menu {
     visibility: visible;
     opacity: 1;
-    transform: none;
+  }
+
+  .navButtons {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(22px, 4.5vh, 38px);
+    margin-block: auto;
   }
 
   .navButtons a {
-    padding: 18px 0 14px;
-    border-bottom: 1px solid rgba(209, 207, 202, 0.2);
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
+
+  /* No celular a linha cresce a partir do centro */
+  .navButtons a::after {
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%);
+  }
+
+  .header-contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .header-telefone {
+    display: block;
+    padding: 8px;
+    color: var(--logo);
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+
 }

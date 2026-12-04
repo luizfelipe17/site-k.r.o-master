@@ -1,7 +1,7 @@
 .containerObjetivos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding-block: var(--espaco-secao);
+  padding-top: var(--espaco-secao);
 }
 
 .boxObjetivos {

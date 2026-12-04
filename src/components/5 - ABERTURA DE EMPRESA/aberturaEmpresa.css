@@ -45,99 +45,283 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
   margin-top: -72px;
-  background: var(--branco);
-  border-radius: var(--raio);
 }
 
 .abertura-tipos li {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  gap: 18px;
-  padding: clamp(24px, 3vw, 36px);
+  flex-direction: column;
+  padding: clamp(26px, 2.6vw, 36px);
+  background: var(--branco);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(27, 37, 43, 0.12);
+  overflow: hidden;
+  transition: color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.abertura-tipos li + li {
-  border-left: 1px solid var(--linha);
+/* A cor ardósia que sobe e preenche o cartão */
+.abertura-tipos li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--ardosia);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
-.abertura-tipos svg {
-  color: var(--ardosia);
+/* Ícone gigante, saindo pelo canto do cartão */
+.abertura-tipo-icone {
+  position: absolute;
+  top: -16px;
+  right: -20px;
+  z-index: -1;
+  width: 168px;
+  height: 168px;
+  color: #BCC7CD;
+  transition: color 0.35s ease, transform 0.45s ease;
 }
 
 .abertura-tipos h3 {
-  margin: 6px 0 4px;
-  font-size: 2rem;
+  margin-top: 76px;
+  font-size: clamp(3.4rem, 5.4vw, 4.6rem);
+  line-height: 1;
 }
 
 .abertura-tipos p {
   line-height: 1.4;
 }
 
-.abertura-socios {
-  margin-top: 6px;
+.abertura-tipos .abertura-socios {
+  margin: 4px 0 26px;
   color: var(--ardosia-clara);
+  transition: color 0.35s ease;
+}
+
+.abertura-tipos a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--linha);
+  font-family: var(--titulo);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.35s ease;
+}
+
+/* O link vale para o cartão inteiro */
+.abertura-tipos a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.abertura-tipos a svg {
+  margin-top: -4px;
+  transition: transform 0.35s ease;
+}
+
+.abertura-tipos a:focus-visible {
+  outline: none;
+}
+
+.abertura-tipos a:focus-visible::after {
+  outline: 3px solid var(--ardosia-clara);
+  outline-offset: -6px;
+}
+
+@media (hover: hover) {
+  .abertura-tipos li:hover {
+    color: var(--branco);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(27, 37, 43, 0.24);
+  }
+
+  .abertura-tipos li:hover::before {
+    transform: none;
+  }
+
+  .abertura-tipos li:hover .abertura-tipo-icone {
+    color: #6F818B;
+    transform: scale(1.06) rotate(-4deg);
+  }
+
+  .abertura-tipos li:hover .abertura-socios {
+    color: var(--logo);
+  }
+
+  .abertura-tipos li:hover a {
+    border-color: rgba(209, 207, 202, 0.35);
+  }
+
+  .abertura-tipos li:hover a svg {
+    transform: translateX(6px);
+  }
 }
 
 .abertura-listas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px clamp(32px, 6vw, 88px);
-  margin-top: clamp(48px, 6vw, 80px);
+  grid-template-rows: auto 1fr;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(16px, 2vw, 28px);
 }
 
-.abertura-listas ul {
-  margin-top: 18px;
-  border-top: 1px solid var(--ardosia);
+.abertura-lista {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 3.4vw, 48px);
+  padding-bottom: clamp(14px, 2vw, 28px);
+  background: var(--branco);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(27, 37, 43, 0.12);
+  overflow: hidden;
 }
 
-.abertura-listas li {
+/* O painel da empresa usa a ardósia, ocupa a altura toda e deixa
+   a observação embaixo da primeira coluna */
+.abertura-lista:nth-child(2) {
+  grid-row: span 2;
+  background: var(--ardosia);
+  color: var(--branco);
+}
+
+/* Mesmo desenho gigante dos cartões MEI, SLU e LTDA */
+.abertura-lista-simbolo {
+  position: absolute;
+  top: -20px;
+  right: -24px;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  color: #BCC7CD;
+}
+
+.abertura-lista:nth-child(2) .abertura-lista-simbolo {
+  color: #6F818B;
+}
+
+/* Quebra em duas linhas: "Documentos / pessoais" */
+.abertura-lista h3 {
+  max-width: 6.5em;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+}
+
+.abertura-lista > p {
+  margin-top: 8px;
+  color: var(--ardosia-clara);
+}
+
+.abertura-lista:nth-child(2) > p {
+  color: var(--logo);
+}
+
+/* As linhas dividem entre si a altura que sobrar no painel */
+.abertura-lista ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(22px, 2.6vw, 34px);
+}
+
+.abertura-lista li {
+  flex: 1 0 auto;
   display: flex;
   align-items: center;
   gap: 18px;
-  min-height: 60px;
+  min-height: 62px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--linha);
+  border-top: 1px solid var(--linha);
   line-height: 1.35;
 }
 
-.abertura-listas li svg {
+.abertura-lista:nth-child(2) li {
+  border-color: rgba(209, 207, 202, 0.25);
+}
+
+.abertura-lista li svg {
   color: var(--ardosia);
+}
+
+.abertura-lista:nth-child(2) li svg {
+  color: var(--logo);
 }
 
 .abertura-observacao {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
-  margin-top: 44px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px clamp(22px, 3.2vw, 44px);
+  background: #F8F9FA;
+  border-left: 4px solid var(--ardosia);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(27, 37, 43, 0.12);
 }
 
-.abertura-observacao p {
-  max-width: 38em;
+.abertura-observacao li {
+  display: flex;
+  gap: 12px;
+  line-height: 1.5;
 }
 
-.abertura-observacao .botao {
-  flex-shrink: 0;
+.abertura-observacao svg {
+  margin-top: 5px;
+  color: var(--ardosia);
 }
 
-@media (max-width: 960px) {
+.abertura-observacao a {
+  color: green;
+  text-decoration: none;
+}
+
+@media (max-width: 1060px) {
+  .abertura-tipo-icone {
+    top: -10px;
+    right: -14px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .abertura-lista-simbolo {
+    top: -12px;
+    right: -18px;
+    width: 130px;
+    height: 130px;
+  }
+}
+
+@media (max-width: 800px) {
   .abertura-tipos {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .abertura-tipos li + li {
-    border-left: 0;
-    border-top: 1px solid var(--linha);
+  .abertura-tipos h3 {
+    margin-top: 20px;
+  }
+
+  .abertura-listas {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .abertura-lista:nth-child(2) {
+    grid-row: auto;
   }
 }
 
-@media (max-width: 700px) {
-  .abertura-listas {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .abertura-observacao {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 360px) {
+  .abertura-lista-simbolo {
+    width: 88px;
+    height: 88px;
   }
 }

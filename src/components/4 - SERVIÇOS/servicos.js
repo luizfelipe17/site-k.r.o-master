@@ -12,13 +12,13 @@ const servicos = [
         itens: [
             "Abertura de empresa",
             "Baixa de empresa",
-            "Alterações contratuais",
+            "Alterações Contratuais",
             "Transformação em Sociedade Limitada",
-            "Transformação em Sociedade Limitada Unipessoal",
-            "Migração de MEI para Microempresa",
-            "Emissão de Notas Fiscais Eletrônicas e Notas Fiscais de Serviço Eletrônicas",
-            "Compensação, restituição e ressarcimento de créditos tributários federais",
-            "Processos digitais: administrativo tributário federal ou municipal",
+            "Transformação Sociedade Unipessoal Limitada",
+            "Migrar de MEI para Micro Empresa",
+            "Emissão de Notas Fiscais Eletrônica e Notas Fiscais de Serviço Eletrônica",
+            "Compensação Restituição ressarcimento de Créditos Tributários Federal",
+            "Processos Digitais: Administrativo tributário Federal ou Municipal",
         ],
         link: { href: "#documentos", texto: "Documentos para abertura de empresa" },
     },
@@ -27,17 +27,17 @@ const servicos = [
         imagem: mei,
         alt: "Empreendedora sorrindo enquanto trabalha no notebook em casa",
         itens: [
-            "DIRPF (declaração de Imposto de Renda)",
-            "GCAP (ganhos de capital)",
-            "Carnê-leão",
-            "Mensalão (recolhimento complementar)",
-            "Malha fiscal",
-            "DITR (declaração do imposto rural)",
-            "CCIR (cadastro de imóvel rural)",
-            "Processos digitais: administrativo e tributário federal ou municipal",
+            "DIRPF",
+            "GCAP",
+            "CARNÊ LEÃO",
+            "MENSALÃO",
+            "MALHA FISCAL",
+            "DITR",
+            "CCIR",
+            "Processos Digitais: Administrativo e Tributário Federal ou Municipal",
             "Distribuição de lucros na regra do MEI",
-            "Confecção de folha de pagamento para MEI",
-            "Pedido de restituição",
+            "Confecção de Folha de pagamento para MEI",
+            "Pedido de Restituição",
         ],
     },
     {
@@ -46,44 +46,43 @@ const servicos = [
         alt: "Pessoa sentada fazendo contas com calculadora e caderno",
         itens: [
             "Aposentadoria",
-            "Auxílio-doença",
-            "Auxílio-acidente",
-            "Pensão por morte",
-            "Salário-maternidade",
+            "Auxilio Doença",
+            "Auxilio Acidente",
+            "Pensão por Morte",
+            "Salário Maternidade",
             "Análise e acerto de CNIS",
-            "Planejamento previdenciário",
-            "Revisão / recurso administrativo",
+            "Planejamento Previdenciário",
+            "Revisão / Recurso Administrativo",
         ],
     },
 ];
 
 function Servicos() {
     return (
-        <section className="conteudo servicos" id="servicos">
+        <section className="servicos" id="servicos">
             <h2>Nossos Serviços</h2>
 
-            {servicos.map(({ titulo, imagem, alt, itens, link }) => (
-                <article className="servico" key={titulo}>
-                    <img
-                        className="servico-imagem"
-                        src={imagem}
-                        alt={alt}
-                        width="1200"
-                        height="800"
-                        loading="lazy"
-                        data-reveal
-                    />
-                    <div className="servico-texto">
-                        <h3>{titulo}</h3>
-                        <ul>
-                            {itens.map((item) => (
-                                <li key={item}><PiCaretDoubleRightDuotone aria-hidden="true" /> {item}</li>
-                            ))}
-                        </ul>
-                        {link && <a className="botao" href={link.href}>{link.texto}</a>}
-                    </div>
-                </article>
-            ))}
+            {servicos.map(({ titulo, imagem, alt, itens, link }, indice) => {
+                // A foto troca de lado a cada serviço, e cada parte surge do seu lado
+                const fotoNaDireita = indice % 2 === 0;
+
+                return (
+                    <article className={`servico ${fotoNaDireita ? "foto-direita" : ""}`} key={titulo}>
+                        <div className="servico-imagem" data-reveal={fotoNaDireita ? "direita" : "esquerda"}>
+                            <img src={imagem} alt={alt} width="1200" height="800" loading="lazy" />
+                        </div>
+                        <div className="servico-texto" data-reveal={fotoNaDireita ? "esquerda" : "direita"}>
+                            <h3>{titulo}</h3>
+                            <ul>
+                                {itens.map((item) => (
+                                    <li key={item}><PiCaretDoubleRightDuotone aria-hidden="true" /> {item}</li>
+                                ))}
+                            </ul>
+                            {link && <a className="botao" href={link.href}>{link.texto}</a>}
+                        </div>
+                    </article>
+                );
+            })}
         </section>
     );
 };

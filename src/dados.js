@@ -8,8 +8,8 @@ const ASSUNTO_EMAIL = "Contato via Site – K.R.O. Consultoria";
 const MENSAGEM_EMAIL =
   "Olá, estou entrando em contato através do site da K.R.O. Consultoria para tirar algumas dúvidas sobre os serviços oferecidos. Fico no aguardo do retorno. Obrigado!";
 
-export const linkWhats = (numero) =>
-  `https://wa.me/${numero}?text=${encodeURIComponent(MENSAGEM_WHATS)}`;
+export const linkWhats = (numero, mensagem = MENSAGEM_WHATS) =>
+  `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 
 export const linkEmail = (email) =>
   `mailto:${email}?subject=${encodeURIComponent(ASSUNTO_EMAIL)}&body=${encodeURIComponent(MENSAGEM_EMAIL)}`;

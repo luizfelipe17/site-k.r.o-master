@@ -18,6 +18,14 @@
   font-display: swap;
 }
 
+/* Títulos de "Nossos Serviços": a Light engrossada pelo navegador, como no site original */
+@font-face {
+  font-family: 'Josefin Sans Light';
+  src: url('./fontes/JosefinSans/JosefinSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+
 :root {
   --ardosia: #2A373F;
   --ardosia-escura: #1B252B;
@@ -32,6 +40,7 @@
   --corpo: 'Avenir KRO', 'Segoe UI', sans-serif;
 
   --altura-header: 68px;
+  --altura-header-topo: 92px;
   --espaco-secao: clamp(64px, 9vw, 120px);
   --raio: 4px;
 }
@@ -166,6 +175,19 @@ svg {
 .reveal-oculto {
   opacity: 0;
   transform: translateY(18px);
+}
+
+[data-reveal="esquerda"],
+[data-reveal="direita"] {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+[data-reveal="esquerda"].reveal-oculto {
+  transform: translateX(-10px);
+}
+
+[data-reveal="direita"].reveal-oculto {
+  transform: translateX(10px);
 }
 
 @media (prefers-reduced-motion: reduce) {
