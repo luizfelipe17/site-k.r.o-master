@@ -1,168 +1,144 @@
-.containerContato {
-  display: flex;
-  margin: 75px 50px 60px 50px;
-  align-items: center;
-  justify-content: center;
-}
-
-#contato {
-  scroll-margin-top: 50px;
-}
-
-.contato h1 {
-  font-size: 4rem;
-  border-bottom: 2px solid rgb(145, 145, 145);
-  width: 100px;
-}
-
 .contato {
-  color: rgb(0, 0, 0);
-  padding: 5%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  padding-block: var(--espaco-secao);
 }
 
-.informacoes h3 {
-  padding-top: 40px;
-  padding-bottom: 20px;
+.contato-unidades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 32px;
+  margin-top: 32px;
 }
 
-.contato a {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 10px;
-  text-decoration: none;
-  color: black;
-  margin: 5px 0px 5px 0px;
-}
-
-#whatsapp-p{
-
-  font-size: 16px;
-  padding: 0px 0px 5px 0px;
-
-
-}
-
-.contato a:hover{
-
-    color: #5a5a5a;
-
-}
-
-.contato p {
-  font-size: 16px;
-  padding-bottom: 15px;
+.contato address {
+  font-style: normal;
 }
 
 .contato h3 {
-  padding-top: 40px;
-  
+  margin-bottom: 12px;
+  font-size: 1.45rem;
 }
 
-.boxinformacoes {
-  order: 2;
-  margin-left: 80px;
-
-}
-
-.informacoes {
+.contato-dados p,
+.contato-dados a {
   display: flex;
-
+  gap: 12px;
+  padding-block: 6px;
+  line-height: 1.5;
 }
 
-.horarioAtendimento{
-
-  order: 1;
+.contato-dados a {
+  text-decoration: none;
 }
 
-.map {
-  width: 50%;
-  height: 70vh;
-  padding: 10px;
+.contato-dados a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-@media (max-width: 1375px) {
+.contato-dados a span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
-  .containerContato {
-    display: flex;
-    flex-direction: column;
+.contato-dados svg {
+  margin-top: 4px;
+  color: var(--ardosia-clara);
+}
 
-  }
+.contato-horarios {
+  margin-top: 40px;
+}
 
-  .map {
-    width: 100%;
-  }
+.contato-horarios dl {
+  margin-bottom: 14px;
+  border-top: 1px solid var(--ardosia);
+}
 
+.contato-horarios dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 24px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.contato-horarios dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 28px;
+}
+
+.contato-horarios dd span {
+  white-space: nowrap;
+}
+
+.contato-mapa {
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+}
+
+.contato-mapa-botoes {
+  display: flex;
+}
+
+.contato-mapa-botoes button {
+  flex: 1;
+  min-height: 48px;
+  padding: 4px 16px 0;
+  background: var(--nevoa);
+  border: 0;
+  color: var(--ardosia);
+  font-family: var(--titulo);
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contato-mapa-botoes button:first-child {
+  border-top-left-radius: var(--raio);
+}
+
+.contato-mapa-botoes button:last-child {
+  border-top-right-radius: var(--raio);
+}
+
+.contato-mapa-botoes button:hover {
+  background: var(--linha);
+}
+
+.contato-mapa-botoes button[aria-pressed="true"] {
+  background: var(--ardosia);
+  color: var(--branco);
+}
+
+.contato-mapa iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--nevoa);
+}
+
+@media (max-width: 960px) {
   .contato {
-
-    display: flex;
-
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .informacoes {
-
-    display: flex;
-    flex-direction: column;
-    margin-top: 72px;
-
+  .contato-mapa {
+    min-height: 420px;
   }
-
-  .horarios{
-
-    display: flex;
-
-  }
-
-  .horarioSexta{
-
-    padding-left: 40px;
-
-  }
-
-  .horarioAtendimento {
-
-    margin-left: 60px;
-
-  }
-
-  .boxinformacoes {
-
-    margin-left: 60px;
-
-  }
-
 }
 
-@media (max-width: 768px) {
-
-  .containerContato {
-    display: flex;
+@media (max-width: 560px) {
+  .contato-horarios dl > div {
     flex-direction: column;
   }
 
-  .contato {
-
-    display: flex;
-    flex-direction: column;
-
+  .contato-unidades {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .informacoes {
-    display: flex;
-    flex-direction: column;
-    margin-top: 0px;
-  }
-
-  .horarioAtendimento {
-
-    order: 2;
-    margin-left: 0px;
-
-  }
-
-  .boxinformacoes {
-    order: 1;
-    margin-left: 0px;
-
-  }
-
 }

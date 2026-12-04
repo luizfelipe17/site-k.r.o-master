@@ -1,139 +1,125 @@
 .header {
   position: fixed;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  background: #2A373F;
-  box-shadow: 1px 3px 13px;
+  inset: 0 0 auto;
+  height: var(--altura-header);
+  background: var(--ardosia);
   z-index: 1000;
 }
 
-.header img {
-  padding-top: 5px;
-  height: 55px;
+.header-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.header-logo img {
+  width: auto;
+  height: 42px;
+}
+
+.navButtons {
+  display: flex;
+  gap: 34px;
 }
 
 .navButtons a {
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-  margin: 12px;
-  font-size: 100%;
-  color: #fff;
+  padding: 10px 0 6px;
+  border-bottom: 1px solid transparent;
+  color: var(--branco);
+  font-family: var(--titulo);
+  font-size: 1.0625rem;
   text-decoration: none;
+  transition: border-color 0.2s ease;
 }
 
-.navButtons a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  width: 0%;
-  height: 2px;
-  background-color: #fff;
-  transition: width 0.4s ease;
-}
-
-.navButtons a:hover::after {
-  width: 70%;
+.navButtons a:hover {
+  border-bottom-color: var(--logo);
 }
 
 .btn-menu {
   display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -9px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 20px;
+}
+
+.icone,
+.icone::before,
+.icone::after {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--branco);
+  transition: transform 0.25s ease, background-color 0.15s ease;
 }
 
 .icone {
-  width: 30px;
-  height: 2px;
-  background-color: #fff;
-  display: block;
   position: relative;
-  transition: 0.1s ease;
 }
 
 .icone::before,
 .icone::after {
   content: "";
   position: absolute;
-  width: 30px;
-  height: 2px;
-  background-color: #fff;
   left: 0;
-  transition: 0.3s ease;
 }
 
 .icone::before {
-  top: -8px;
+  transform: translateY(-8px);
 }
 
 .icone::after {
-  top: 8px;
+  transform: translateY(8px);
 }
 
-@media screen and (max-width: 768px) {
+.btn-menu.active .icone {
+  background: transparent;
+}
 
-  .navButtons a::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -3px;
-    width: 0%;
-    height: 2px;
-    background-color: #fff;
-    transform: translateX(-50%);
-    transition: width 0.4s ease;
-  }
+.btn-menu.active .icone::before {
+  transform: rotate(45deg);
+}
 
-  .navResponsive.active .icone {
-    background-color: transparent;
-  }
+.btn-menu.active .icone::after {
+  transform: rotate(-45deg);
+}
 
+@media (max-width: 768px) {
   .btn-menu {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
   }
 
   .navButtons {
     position: absolute;
-    top: 4rem;
+    top: 100%;
     left: 0;
-    width: 100%;
-    height: 0;
-    background-color: #2A373F;
-    text-align: center;
-    overflow: hidden;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100vh - var(--altura-header));
+    overflow-y: auto;
+    padding: 4px clamp(20px, 5vw, 64px) 24px;
+    background: var(--ardosia);
     visibility: hidden;
-    transition: 0.4s ease;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
   }
 
   .navButtons.show {
-    height: calc(100vh - 4rem);
     visibility: visible;
+    opacity: 1;
+    transform: none;
   }
 
-  .menu a {
-    display: block;
-    padding: 20px;
-    color: #fff;
-  }
-
-  .navResponsive.active .icone {
-    border-top-color: transparent;
-  }
-
-  .navResponsive.active .icone::before {
-    transform: rotate(45deg);
-    top: 0;
-  }
-
-  .navResponsive.active .icone::after {
-    transform: rotate(-45deg);
-    top: 0;
+  .navButtons a {
+    padding: 18px 0 14px;
+    border-bottom: 1px solid rgba(209, 207, 202, 0.2);
+    font-size: 1.25rem;
   }
 }

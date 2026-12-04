@@ -7,20 +7,25 @@ import Contato from "./components/6 - CONTATO/contato.js"
 import SobreNos from "./components/7 - SOBRE NOS/sobreNos.js"
 import Footer from "./components/8 - FOOTER/footer.js"
 import ButtonWhats from './components/9 - ButtonWhats/buttonWhats.js';
+import { useReveal } from "./hooks/useReveal";
 
 function App() {
+  useReveal();
+
   return (
-    <div>
+    <>
       <Header />
-      <Home />
-      <Objetivos />
-      <Servicos />
-      <AberturaEmpresa />
-      <Contato />
-      <SobreNos />
+      <main>
+        <Home />
+        <Objetivos />
+        <Servicos />
+        <AberturaEmpresa />
+        <SobreNos />
+        <Contato />
+      </main>
       <Footer />
       <ButtonWhats />
-    </div>
+    </>
   );
 }
 

@@ -1,55 +1,73 @@
 import './header.css'
-import logo from "../../img/KRO.png"
+import logo from "../../img/otimizadas/logoKRO.webp"
 import { useState, useRef, useEffect } from "react";
+
+const links = [
+  { href: "#home", texto: "Início" },
+  { href: "#servicos", texto: "Serviços" },
+  { href: "#documentos", texto: "Documentos" },
+  { href: "#sobreNos", texto: "Sobre nós" },
+  { href: "#contato", texto: "Contato" },
+];
 
 function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
-  const menuRef = useRef(null);
+  const headerRef = useRef(null);
+  const botaoRef = useRef(null);
 
   useEffect(() => {
+    if (!menuAberto) return;
+
     function handleClickFora(event) {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
+      if (!headerRef.current?.contains(event.target)) setMenuAberto(false);
+    }
+
+    function handleTecla(event) {
+      if (event.key === "Escape") {
         setMenuAberto(false);
+        botaoRef.current?.focus();
       }
     }
 
     document.addEventListener("click", handleClickFora);
+    document.addEventListener("keydown", handleTecla);
 
     return () => {
       document.removeEventListener("click", handleClickFora);
+      document.removeEventListener("keydown", handleTecla);
     };
-  }, []);
+  }, [menuAberto]);
 
   return (
-    <section className="header">
-      <a href="#home">
-        <img src={logo} alt = "logo da empresa" />
-      </a>
+    <header className="header" ref={headerRef}>
+      <div className="conteudo header-conteudo">
+        <a href="#home" className="header-logo" onClick={() => setMenuAberto(false)}>
+          <img src={logo} alt="K.R.O Contabilidade, voltar ao início" width="313" height="195" />
+        </a>
 
-      <div
-        ref={menuRef}
-        className={`navResponsive ${menuAberto ? "active" : ""}`}
-      >
         <button
-          className="btn-menu"
-          onClick={(e) => {
-            e.stopPropagation(); 
-            setMenuAberto(!menuAberto);
-          }}
+          ref={botaoRef}
+          type="button"
+          className={`btn-menu ${menuAberto ? "active" : ""}`}
+          aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={menuAberto}
+          aria-controls="menu-principal"
+          onClick={() => setMenuAberto(!menuAberto)}
         >
           <span className="icone"></span>
         </button>
 
-        <div className={`navButtons ${menuAberto ? "show" : ""}`}>
-          <div className="menu">
-            <a href="#home" onClick={() => setMenuAberto(false)}>HOME</a>
-            <a href='#servicos' onClick={() => setMenuAberto(false)}>SERVIÇOS</a>
-            <a href="#sobreNos" onClick={() => setMenuAberto(false)}>SOBRE NÓS</a>
-            <a href="#contato" onClick={() => setMenuAberto(false)}>CONTATO</a>
-          </div>
-        </div>
+        <nav
+          id="menu-principal"
+          className={`navButtons ${menuAberto ? "show" : ""}`}
+          aria-label="Menu principal"
+        >
+          {links.map(({ href, texto }) => (
+            <a key={href} href={href} onClick={() => setMenuAberto(false)}>{texto}</a>
+          ))}
+        </nav>
       </div>
-    </section>
+    </header>
   );
 }
 

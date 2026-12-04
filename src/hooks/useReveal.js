@@ -1,20 +1,41 @@
-import { useEffect, useRef } from "react";
-import ScrollReveal from "scrollreveal";
+import { useEffect } from "react";
 
-export function useReveal(selector, options = {}) {
-  const initializedRef = useRef(false);
-
+// Faz surgir, uma única vez, os elementos marcados com data-reveal.
+// O que já está na tela ao abrir a página não é escondido, e quem pede
+// menos movimento no sistema operacional vê tudo parado.
+export function useReveal() {
   useEffect(() => {
-    if (initializedRef.current) return;
-    initializedRef.current = true;
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
-    ScrollReveal().reveal(selector, {
-      duration: 1000,
-      distance: "40px",
-      easing: "ease-in-out",
-      origin: "bottom",
-      reset: true,
-      ...options,
+    const elementos = [...document.querySelectorAll("[data-reveal]")].filter(
+      (el) => el.getBoundingClientRect().top > window.innerHeight
+    );
+
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) {
+            target.classList.remove("reveal-oculto");
+            observer.unobserve(target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+
+    elementos.forEach((el) => {
+      el.classList.add("reveal-oculto");
+      observer.observe(el);
     });
-  }, [selector, options]);
+
+    return () => {
+      observer.disconnect();
+      elementos.forEach((el) => el.classList.remove("reveal-oculto"));
+    };
+  }, []);
 }

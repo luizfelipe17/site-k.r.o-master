@@ -1,60 +1,38 @@
 .containerSobreNos {
-  display: flex;
-  background-color: rgb(59, 59, 59);
-  align-items: center;
-  justify-content: center;
-  
-}
-
-#sobreNos {
-  scroll-margin-top: 50px;
-}
-
-
-.sobreNos h1 {
-  color: white;
-  font-size: 3rem;
-}
-
-.sobreNos p {
-  padding-top: 40px;
-  text-align: justify;
-  font-family: Avenir, sans-serif;
-  letter-spacing: 0.05em;
-  line-height: 1.6em;
-}
-
-.imgContador {
-  margin: 100px 50px 80px 40px;
-  
+  padding-block: var(--espaco-secao);
+  background: var(--ardosia);
+  color: var(--branco);
 }
 
 .sobreNos {
-  color: rgb(255, 255, 255);
-  margin: 80px 50px 80px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 444px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
 }
 
-@media (max-width: 1024px) {
+.sobreNos p {
+  max-width: 62ch;
+  margin-top: 18px;
+}
 
-  .containerSobreNos {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  } 
-  
-  .sobreNos{
-    order: 2;
-    margin: 40px 50px 80px 50px;
+.sobreNos h2 + p {
+  margin-top: 26px;
+}
 
-  }
-  
-  .imgContador{
+.imgContador {
+  width: 100%;
+  height: auto;
+}
 
-    margin: 80px 5% 5% 5%;
-    width: 90%;
-    order: 1;
-
+@media (max-width: 860px) {
+  .sobreNos {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .imgContador {
+    order: -1;
+    max-width: 340px;
+    margin-inline: auto;
+  }
 }

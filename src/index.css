@@ -1,43 +1,181 @@
 @font-face {
-  font-family: 'Avenir';
+  font-family: 'Avenir KRO';
   src: url('./fontes/Avenir/Avenir-Light.ttf') format('truetype');
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'JosefinSans';
-  src: url('./fontes/JosefinSans/JosefinSans-Light.ttf') format('truetype');
+  font-family: 'Josefin Sans';
+  src: url('./fontes/JosefinSans/JosefinSans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url('./fontes/JosefinSans/JosefinSans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --ardosia: #2A373F;
+  --ardosia-escura: #1B252B;
+  --ardosia-clara: #52636D;
+  --logo: #D1CFCA;
+  --nevoa: #EDF0F1;
+  --linha: #CFD6DA;
+  --texto: #222C32;
+  --branco: #FFFFFF;
+
+  --titulo: 'Josefin Sans', sans-serif;
+  --corpo: 'Avenir KRO', 'Segoe UI', sans-serif;
+
+  --altura-header: 68px;
+  --espaco-secao: clamp(64px, 9vw, 120px);
+  --raio: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-header);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--branco);
+  color: var(--texto);
+  font-family: var(--corpo);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
 }
 
 h1,
 h2,
-h3,
-h4{
-
-  font-family: JosefinSans, sans-serif;
+h3 {
+  font-family: var(--titulo);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-p,
-li,
+h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+}
+
+h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+}
+
+ul {
+  list-style: none;
+}
+
 a {
-
-  font-family: Avenir, sans-serif;
-  letter-spacing: 0.05em;
-
+  color: inherit;
 }
 
-
-
-
-
-html {
-  scroll-behavior: smooth;
-  background-color: #ffffff;
-  width: 100%;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-* {
+svg {
+  flex-shrink: 0;
+}
 
-  margin: 0;
-  padding: 0;
+:focus-visible {
+  outline: 3px solid var(--ardosia-clara);
+  outline-offset: 3px;
+}
 
+/* Largura e margem lateral iguais em todas as seções */
+.conteudo {
+  width: min(100% - 2 * clamp(20px, 5vw, 64px), 1200px);
+  margin-inline: auto;
+}
+
+/* A Josefin assenta alta na linha: o padding extra no topo centraliza o texto */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 14px 26px 11px;
+  border: 1px solid var(--ardosia);
+  border-radius: var(--raio);
+  color: var(--ardosia);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.botao svg {
+  margin-top: -3px;
+}
+
+.botao:hover {
+  background: var(--ardosia);
+  color: var(--branco);
+}
+
+.botao-claro {
+  background: var(--logo);
+  border-color: var(--logo);
+  color: var(--ardosia-escura);
+}
+
+.botao-claro:hover {
+  background: var(--branco);
+  color: var(--ardosia-escura);
+}
+
+.botao-vazado {
+  border-color: var(--logo);
+  color: var(--branco);
+}
+
+.botao-vazado:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.header :focus-visible,
+.containerHome :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--logo);
+}
+
+[data-reveal] {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-oculto {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

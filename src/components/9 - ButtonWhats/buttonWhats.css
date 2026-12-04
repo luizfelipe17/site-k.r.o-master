@@ -1,27 +1,19 @@
 .buttonWhatsFixo {
-
-    bottom: 20px;
-    right: 20px;
-    padding: 10px 20px;
-    display: flex;
-    position: fixed;
-    z-index: 1000;
-    transition: 0.3s;
-
+  position: fixed;
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(16px, 2vw, 28px);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #128C4B;
+  color: var(--branco);
+  box-shadow: 0 2px 8px rgba(27, 37, 43, 0.35);
+  z-index: 900;
+  transition: background-color 0.2s ease;
 }
 
 .buttonWhatsFixo:hover {
-
-    transform: scale(1.1);
-
-}
-
-.buttonWhatsFixo a {
-
-    align-items: center;
-    text-align: center;
-    font-size: 250%;
-    text-decoration: none;
-    color: rgb(0, 255, 0);
-
+  background: #0E713C;
 }
