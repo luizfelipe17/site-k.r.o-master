@@ -1,123 +1,73 @@
 .containerObjetivos {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 5%;
-}
-
-.containerObjetivos h1 {
-
-  font-size: 32px;
-  margin-bottom: 12px;
-  letter-spacing: 0.05em;
-
-}
-
-.containerObjetivos img {
-
-  margin-bottom: 3%;
-  width: 40%;
-
-}
-
-.containerObjetivos ul {
-
-  justify-content: center;
-  align-content: center;
-  text-align: start;
-  text-decoration: none;
-
-}
-
-.containerObjetivos li {
-
-  text-decoration: none;
-  margin-left: 2%;
-  margin-bottom: 2%;
-  letter-spacing: 0.05em;
-  list-style: none;
-
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: var(--espaco-secao);
 }
 
 .boxObjetivos {
-
-  background-color: #ffffff;
-  margin: 3% 1.8% 4% 1.8%;
-  width: 300px;
-  height: 400px;
-  padding: 2%;
-  text-align: center;
-  border: 1px solid #e6e6e6;
-
+  padding-inline: clamp(20px, 3vw, 44px);
+  border-left: 1px solid var(--linha);
 }
 
-
-.boxObjetivos p {
-  text-align: center;
-  font-family: Avenir, sans-serif;
-  letter-spacing: 0.05em;
-  line-height: 1.6em;
+.boxObjetivos:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
-.boxObjetivos li::before {
-
-  content: "➤";
-  color: rgb(0, 0, 0);
-  font-family: Avenir, sans-serif;
-  letter-spacing: 0.05em;
-  line-height: 1.6em;
-
+.boxObjetivos:last-child {
+  padding-right: 0;
 }
 
-.buttonServicos {
+.boxObjetivos > svg {
+  display: block;
+  margin-left: -5px;
+  color: var(--ardosia);
+}
 
+.boxObjetivos h2 {
+  margin: 20px 0 12px;
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+}
+
+.boxObjetivos li {
   display: flex;
-  flex-direction: column;
-  text-align: center;
-  align-items: center;
-  background-color: #fff;
-  margin-bottom: 5%;
-
+  gap: 12px;
+  line-height: 1.45;
 }
 
-.buttonServicos a {
-
-  display: inline-block;
-  padding: 14px 35px;
-  border: 2px solid #2A373F;
-  color: #2A373F;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  border-radius: 6px;
-  font-size: 1.1rem;
-
+.boxObjetivos li svg {
+  margin-top: 5px;
+  color: var(--ardosia-clara);
 }
 
-.buttonServicos a:hover {
-
-  background-color: #2A373F;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
-
+.boxObjetivos li + li {
+  margin-top: 8px;
 }
 
-@media screen and (max-width:1000px) {
-
+@media (max-width: 860px) {
   .containerObjetivos {
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .boxObjetivos {
-    width: 300px;
-    height: 400px;
-
+  .boxObjetivos,
+  .boxObjetivos:first-child,
+  .boxObjetivos:last-child {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 28px 0;
+    border-left: 0;
   }
 
+  .boxObjetivos + .boxObjetivos {
+    border-top: 1px solid var(--linha);
+  }
+
+  .boxObjetivos > svg {
+    grid-row: 1 / 3;
+  }
+
+  .boxObjetivos h2 {
+    margin-top: 10px;
+  }
 }

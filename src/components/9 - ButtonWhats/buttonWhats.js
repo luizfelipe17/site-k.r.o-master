@@ -1,12 +1,18 @@
 import './buttonWhats.css'
 import { FaWhatsapp } from "react-icons/fa";
+import { whatsPrincipal } from "../../dados";
 
-function buttonWhats() {
+function ButtonWhats() {
     return (
-        <div className='buttonWhatsFixo'>
-            <a href='https://wa.me/+5531988997860?text=Olá! Gostaria de informações sobre os serviços de contabilidade. Pode me ajudar?' target='_blank' rel='noopener noreferrer'><FaWhatsapp /></a>
-        </div>
-
+        <a
+            className="buttonWhatsFixo"
+            href={whatsPrincipal}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar pelo WhatsApp"
+        >
+            <FaWhatsapp size={30} aria-hidden="true" />
+        </a>
     );
 };
-export default buttonWhats;
+export default ButtonWhats;

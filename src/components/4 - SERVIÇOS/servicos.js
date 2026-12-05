@@ -1,119 +1,111 @@
 import './servicos.css'
-import { useReveal } from "../../hooks/useReveal";
-import inss from "../../img/inss.jpg"
-import mei from "../../img/mei.jpg"
-import simplesLucro from "../../img/lucroPresumido.jpg"
 import { PiCaretDoubleRightDuotone } from "react-icons/pi";
+import inss from "../../img/otimizadas/inss.webp"
+import mei from "../../img/otimizadas/mei.webp"
+import pessoaJuridica from "../../img/otimizadas/pessoaJuridica.webp"
+import simplesLucro from "../../img/otimizadas/lucroPresumido.webp"
 
-import { useState, useEffect } from "react"
+const servicos = [
+    {
+        titulo: "MEI - Simples Nacional - Lucro Presumido",
+        imagem: simplesLucro,
+        alt: "Mãos conferindo documentos ao lado de moedas empilhadas",
+        itens: [
+            "Bar",
+            "Restaurante",
+            "Lanchonete",
+            "Hamburgueria",
+            "Pizzaria",
+            "Mercearia",
+            "Padaria",
+            "Farmácia",
+            "Depósito de Materiais de Construção",
+            "Lojistas e similares",
+            "Prestadores de Serviços",
+        ],
+        link: { href: "#documentos", texto: "Documentos para abertura de empresa" },
+    },
+    {
+        titulo: "Pessoa Jurídica",
+        imagem: pessoaJuridica,
+        alt: "Estátua da Justiça segurando a balança sobre uma mesa de escritório",
+        itens: [
+            "Departamentos e Rotinas: Fiscal, Pessoal RH e Contábil",
+            "Abertura de Empresa",
+            "Baixa de Empresa",
+            "Alterações Contratuais",
+            "Transformação em Sociedade Limitada",
+            "Transformação Sociedade Unipessoal Limitada",
+            "Emissão de Notas Fiscais Eletrônicas e Notas Fiscais de Serviço Eletrônicas",
+            "Recuperação de Impostos pagos a maior ou indevidamente",
+            "Migrar de MEI para Microempresa",
+        ],
+    },
+    {
+        titulo: "Pessoa Física - Autônomo - Aposentados",
+        imagem: mei,
+        alt: "Empreendedora sorrindo enquanto trabalha no notebook em casa",
+        itens: [
+            "Declaração Imposto de Renda Pessoa Física",
+            "Apuração dos Ganhos de Capital na Venda de Bem ou Direito",
+            "Carnê Leão Imposto de Renda Mensal para quem recebe dinheiro de outras Pessoas Físicas ou do exterior",
+            "Mensalão Imposto de Renda Complementar Espontâneo",
+            "Malha Fiscal ou popularmente conhecida como Malha Fina da Receita Federal do Brasil",
+            "Pedido de Restituição de Imposto de Renda pago a maior ou indevidamente",
+            "Isenção de Imposto de Renda por doença grave – Art. 6º, XIV e XXI da Lei nº 7.713/88",
+            "Empregador Doméstico Registro e Folha e-Social",
+        ],
+    },
+    {
+        titulo: "Previdenciário – INSS",
+        imagem: inss,
+        alt: "Pessoa sentada fazendo contas com calculadora e caderno",
+        itens: [
+            "Aposentadoria",
+            "Auxílio Doença",
+            "Auxílio Acidente",
+            "Pensão por Morte",
+            "Salário Maternidade",
+            "Análise e acerto de CNIS",
+            "Planejamento Previdenciário",
+            "Revisão / Recurso Administrativo",
+        ],
+    },
+];
+
+const semTracoSolto = (titulo) => titulo.replace(/ ([-–])/g, " $1");
 
 function Servicos() {
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-
-    useEffect(() => {
-        const handleResize = () => {
-            setIsMobile(window.innerWidth <= 768);
-        };
-
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
-    
-        
-        useReveal('#servico-texto-efeito-esquerda', { duration: 500, distance: "10px", origin: 'left' })
-        useReveal('#servico-texto-efeito-direita', { duration: 500, distance: "10px", origin: 'right' })
-        useReveal('#servico-imagem-efeito-direita', { duration: 500, distance: "10px", origin: 'right' })
-        useReveal('#servico-imagem-efeito-esquerda', { duration: 500, distance: "10px", origin: 'left' })
-
-        useReveal('#servico-imagem-efeito-mobile', { duration: 500, distance: "10px", origin: 'right' })
-
     return (
-        <section className='servicos' id='servicos'>
-            <h1 className="servicos-titulo-principal">Nossos Serviços</h1>
-
-            <div className='servico-container'>
-                <div className={`servico-conteudo ${isMobile ? 'mobile' : ''}`}>
-                    {isMobile && (
-                        <div id = "servico-imagem-efeito-mobile" className="servico-imagem">
-                            <img src={simplesLucro} alt="Serviços de Simples Nacional e Lucro Presumido" />
-                        </div>
-                    )}
-                    <div id = "servico-texto-efeito-esquerda" className="servico-texto">
-                        <h2>Simples Nacional / Lucro Presumido</h2>
-                        <ul>
-                            <li><PiCaretDoubleRightDuotone /> Abertura de empresa</li>
-                            <li><PiCaretDoubleRightDuotone /> Baixa de empresa</li>
-                            <li><PiCaretDoubleRightDuotone /> Alterações Contratuais</li>
-                            <li><PiCaretDoubleRightDuotone /> Transformação em Sociedade Limitada</li>
-                            <li><PiCaretDoubleRightDuotone /> Transformação Sociedade Unipessoal Limitada</li>
-                            <li><PiCaretDoubleRightDuotone /> Migrar de MEI para Micro Empresa</li>
-                            <li><PiCaretDoubleRightDuotone /> Emissão de Notas Fiscais Eletrônica e Notas Fiscais de Serviço Eletrônica</li>
-                            <li><PiCaretDoubleRightDuotone /> Compensação Restituição ressarcimento de Créditos Tributários Federal</li>
-                            <li><PiCaretDoubleRightDuotone /> Processos Digitais: Administrativo tributário Federal ou Municipal</li>
-                        </ul>
-                        <div className='servico-botao'>
-                            <a href="#documentos">DOCUMENTOS PARA ABERTURA DE EMPRESA</a>
-                        </div>
-                    </div>
-                    {!isMobile && (
-                        <div id = "servico-imagem-efeito-direita" className="servico-imagem">
-                            <img src={simplesLucro} alt="Serviços de Simples Nacional e Lucro Presumido" />
-                        </div>
-                    )}
+        <section className="conteudo servicos" id="servicos">
+            <div className="servicos-topo">
+                <div>
+                    <h2>Áreas de atuação</h2>
+                    <p className="servicos-chamada">Nossos serviços</p>
                 </div>
+                <p>Atendimento para MEI, empresas, pessoa física, autônomos e aposentados.</p>
             </div>
 
-            <div className='servico-container servico-meio'>
-                <div className={`servico-conteudo ${isMobile ? 'mobile' : ''}`}>
-                    <div id = "servico-imagem-efeito-esquerda" className="servico-imagem">
-                        <img src={mei} alt="Serviços para MEI e Pessoa Física" />
-                    </div>
-                    <div id = "servico-texto-efeito-direita" className="servico-texto">
-                        <h2>MEI / Pessoa Física</h2>
-                        <ul>
-                            <li><PiCaretDoubleRightDuotone /> DIRPF</li>
-                            <li><PiCaretDoubleRightDuotone /> GCAP</li>
-                            <li><PiCaretDoubleRightDuotone /> CARNÊ LEÃO</li>
-                            <li><PiCaretDoubleRightDuotone /> MENSALÃO</li>
-                            <li><PiCaretDoubleRightDuotone /> MALHA FISCAL</li>
-                            <li><PiCaretDoubleRightDuotone /> DITR</li>
-                            <li><PiCaretDoubleRightDuotone /> CCIR</li>
-                            <li><PiCaretDoubleRightDuotone /> Processos Digitais: Administrativo e Tributário Federal ou Municipal</li>
-                            <li><PiCaretDoubleRightDuotone /> Distribuição de lucros na regra do MEI</li>
-                            <li><PiCaretDoubleRightDuotone /> Confecção de Folha de pagamento para MEI</li>
-                            <li><PiCaretDoubleRightDuotone /> Pedido de Restituição</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            {servicos.map(({ titulo, imagem, alt, itens, link }, indice) => {
+                const fotoNaDireita = indice % 2 === 0;
 
-            <div className='servico-container'>
-                <div className={`servico-conteudo ${isMobile ? 'mobile' : ''}`}>
-                    {isMobile && (
-                        <div id = "servico-imagem-efeito-mobile" className="servico-imagem">
-                            <img src={inss} alt="Serviços Previdenciários INSS" />
+                return (
+                    <article className={`servico ${fotoNaDireita ? "foto-direita" : "foto-esquerda"}`} key={titulo}>
+                        <div className="servico-imagem" data-reveal={fotoNaDireita ? "direita" : "esquerda"}>
+                            <img src={imagem} alt={alt} loading="lazy" />
                         </div>
-                    )}
-                    <div id = "servico-texto-efeito-esquerda" className="servico-texto">
-                        <h2>Previdenciário – INSS</h2>
-                        <ul>
-                            <li><PiCaretDoubleRightDuotone /> Aposentadoria</li>
-                            <li><PiCaretDoubleRightDuotone /> Auxilio Doença</li>
-                            <li><PiCaretDoubleRightDuotone /> Auxilio Acidente</li>
-                            <li><PiCaretDoubleRightDuotone /> Pensão por Morte</li>
-                            <li><PiCaretDoubleRightDuotone /> Salário Maternidade</li>
-                            <li><PiCaretDoubleRightDuotone /> Análise e acerto de CNIS</li>
-                            <li><PiCaretDoubleRightDuotone /> Planejamento Previdenciário</li>
-                            <li><PiCaretDoubleRightDuotone /> Revisão / Recurso Administrativo</li>
-                        </ul>
-                    </div>
-                    {!isMobile && (
-                        <div id = "servico-imagem-efeito-direita" className="servico-imagem">
-                            <img src={inss} alt="Serviços Previdenciários INSS" />
+                        <div className="servico-texto" data-reveal={fotoNaDireita ? "esquerda" : "direita"}>
+                            <h3>{semTracoSolto(titulo)}</h3>
+                            <ul>
+                                {itens.map((item) => (
+                                    <li key={item}><PiCaretDoubleRightDuotone aria-hidden="true" /> {item}</li>
+                                ))}
+                            </ul>
+                            {link && <a className="botao" href={link.href}>{link.texto}</a>}
                         </div>
-                    )}
-                </div>
-            </div>
+                    </article>
+                );
+            })}
         </section>
     );
 };

@@ -1,26 +1,53 @@
 .header {
   position: fixed;
+  inset: 0 0 auto;
+  height: var(--altura-header-topo);
+  color: var(--branco);
+  z-index: 1000;
+  transition: height 0.3s ease, background-color 0.3s ease;
+}
+
+.header.rolou {
+  height: var(--altura-header);
+  background: var(--ardosia);
+}
+
+.header-conteudo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  background: #2A373F;
-  box-shadow: 1px 3px 13px;
-  z-index: 1000;
+  height: 100%;
 }
 
-.header img {
-  padding-top: 5px;
-  height: 55px;
+.header-logo img {
+  width: auto;
+  height: 52px;
+  transition: height 0.3s ease;
+}
+
+.header.rolou .header-logo img {
+  height: 42px;
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.navButtons {
+  display: flex;
+  gap: 28px;
 }
 
 .navButtons a {
   position: relative;
-  display: inline-block;
-  cursor: pointer;
-  margin: 12px;
-  font-size: 100%;
-  color: #fff;
+  color: var(--branco);
+  font-family: var(--corpo);
+  font-size: 1rem;
+  line-height: normal;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -29,111 +56,126 @@
   position: absolute;
   left: 0;
   bottom: -3px;
-  width: 0%;
+  width: 0;
   height: 2px;
-  background-color: #fff;
+  background: var(--branco);
   transition: width 0.4s ease;
 }
 
-.navButtons a:hover::after {
+.navButtons a:hover::after,
+.navButtons a[aria-current]::after {
   width: 70%;
+}
+
+.header-contato {
+  display: none;
 }
 
 .btn-menu {
   display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -10px;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 20px;
 }
 
 .icone {
-  width: 30px;
-  height: 2px;
-  background-color: #fff;
-  display: block;
   position: relative;
-  transition: 0.1s ease;
+  width: 28px;
+  height: 10px;
 }
 
 .icone::before,
 .icone::after {
   content: "";
   position: absolute;
-  width: 30px;
-  height: 2px;
-  background-color: #fff;
   left: 0;
-  transition: 0.3s ease;
+  width: 100%;
+  height: 2px;
+  background: var(--branco);
+  transition: transform 0.3s ease;
 }
 
 .icone::before {
-  top: -8px;
+  top: 0;
 }
 
 .icone::after {
-  top: 8px;
+  bottom: 0;
 }
 
-@media screen and (max-width: 768px) {
+.menu-aberto .icone::before {
+  transform: translateY(4px) rotate(45deg);
+}
 
-  .navButtons a::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -3px;
-    width: 0%;
-    height: 2px;
-    background-color: #fff;
-    transform: translateX(-50%);
-    transition: width 0.4s ease;
-  }
+.menu-aberto .icone::after {
+  transform: translateY(-4px) rotate(-45deg);
+}
 
-  .navResponsive.active .icone {
-    background-color: transparent;
-  }
-
+@media (max-width: 1060px) {
   .btn-menu {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+  }
+
+  .header-logo,
+  .btn-menu {
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-menu {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    gap: 32px;
+    padding: calc(var(--altura-header-topo) + 16px) clamp(20px, 5vw, 64px) 32px;
+    background: var(--ardosia);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0.25s;
+  }
+
+  .menu-aberto .header-menu {
+    visibility: visible;
+    opacity: 1;
   }
 
   .navButtons {
-    position: absolute;
-    top: 4rem;
-    left: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(22px, 4.5vh, 38px);
+    margin-block: auto;
+  }
+
+  .navButtons a {
+    font-size: 1.5rem;
+  }
+
+  .navButtons a::after {
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50%);
+  }
+
+  .header-contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
     width: 100%;
-    height: 0;
-    background-color: #2A373F;
-    text-align: center;
-    overflow: hidden;
-    visibility: hidden;
-    transition: 0.4s ease;
+    max-width: 320px;
   }
 
-  .navButtons.show {
-    height: calc(100vh - 4rem);
-    visibility: visible;
-  }
-
-  .menu a {
+  .header-telefone {
     display: block;
-    padding: 20px;
-    color: #fff;
+    padding: 8px;
+    color: var(--logo);
+    font-size: 1.125rem;
+    text-decoration: none;
   }
 
-  .navResponsive.active .icone {
-    border-top-color: transparent;
-  }
-
-  .navResponsive.active .icone::before {
-    transform: rotate(45deg);
-    top: 0;
-  }
-
-  .navResponsive.active .icone::after {
-    transform: rotate(-45deg);
-    top: 0;
-  }
 }

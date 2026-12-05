@@ -1,60 +1,119 @@
 .containerSobreNos {
+  padding-block: var(--espaco-secao);
+}
+
+.sobreNos-painel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  background: var(--ardosia-escura);
+  color: var(--branco);
+  overflow: hidden;
+}
+
+.sobreNos-painel::after {
+  content: "";
+  position: absolute;
+  top: -190px;
+  left: 57.4%;
+  z-index: -1;
+  width: 380px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(209, 207, 202, 0.35);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sobreNos-texto {
+  padding: clamp(48px, 6vw, 80px) clamp(32px, 5vw, 68px);
+}
+
+.sobreNos-chamada {
   display: flex;
-  background-color: rgb(59, 59, 59);
   align-items: center;
-  justify-content: center;
-  
+  gap: 14px;
+  color: var(--logo);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-#sobreNos {
-  scroll-margin-top: 50px;
+.sobreNos-chamada::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
 }
 
-
-.sobreNos h1 {
-  color: white;
-  font-size: 3rem;
+.sobreNos-texto h2 {
+  margin: 22px 0 28px;
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
 }
 
-.sobreNos p {
-  padding-top: 40px;
+.sobreNos-texto h2 em {
+  color: var(--logo);
+  font-style: normal;
+}
+
+.sobreNos-texto h2 ~ p {
   text-align: justify;
-  font-family: Avenir, sans-serif;
-  letter-spacing: 0.05em;
-  line-height: 1.6em;
+  hyphens: auto;
 }
 
-.imgContador {
-  margin: 100px 50px 80px 40px;
-  
+.sobreNos-texto p + p {
+  margin-top: 16px;
 }
 
-.sobreNos {
-  color: rgb(255, 255, 255);
-  margin: 80px 50px 80px 80px;
+.sobreNos-imagem {
+  position: relative;
+  z-index: -2;
+  border-left: 1px solid rgba(209, 207, 202, 0.28);
 }
 
-@media (max-width: 1024px) {
+.sobreNos-imagem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  filter: saturate(0.6);
+}
 
-  .containerSobreNos {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  } 
-  
-  .sobreNos{
-    order: 2;
-    margin: 40px 50px 80px 50px;
+.sobreNos-imagem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 55, 63, 0.5);
+}
 
+@media (max-width: 1100px) {
+  .sobreNos-texto h2 ~ p {
+    text-align: left;
+    hyphens: manual;
   }
-  
-  .imgContador{
+}
 
-    margin: 80px 5% 5% 5%;
-    width: 90%;
-    order: 1;
-
+@media (max-width: 860px) {
+  .sobreNos-painel {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .sobreNos-painel::after {
+    display: none;
+  }
+
+  .sobreNos-imagem {
+    order: -1;
+    aspect-ratio: 4 / 3;
+    border-left: 0;
+  }
+
+  .sobreNos-texto {
+    padding: 40px clamp(24px, 6vw, 56px) 48px;
+  }
 }

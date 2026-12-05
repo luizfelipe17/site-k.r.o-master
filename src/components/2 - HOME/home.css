@@ -1,39 +1,149 @@
 .containerHome {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  min-height: 100vh; 
-  width: 100%;
   position: relative;
-  display: flex;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--altura-header-topo) + 24px) 0 64px;
+  background: var(--ardosia-escura);
+  color: var(--branco);
+  overflow: hidden;
 }
 
+.home-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.containerHome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, rgba(27, 37, 43, 0.9) 0%, rgba(27, 37, 43, 0.75) 45%, rgba(27, 37, 43, 0) 80%);
+}
 
 .home {
-  display: flex;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
   align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  min-height: 100vh;
-  width: 100%;
-  padding: 40px 20px;
-  box-sizing: border-box;
+  gap: clamp(40px, 7vw, 110px);
 }
 
-@media (max-width: 768px) {
-  .containerHome {
-    background-position: center top; 
-    min-height: 75vh; 
-  }
+.home h1 {
+  max-width: 9em;
+  font-size: clamp(2.7rem, 5.6vw, 4.8rem);
+  line-height: 1.05;
+}
 
+.home-texto > p {
+  max-width: 27em;
+  margin-top: 22px;
+  font-size: 1.25rem;
+}
+
+.home-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.home-painel {
+  padding: 28px 26px;
+  background: rgba(27, 37, 43, 0.86);
+  border-block: 1px solid rgba(209, 207, 202, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.home-marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-marca img {
+  width: 58px;
+  height: auto;
+}
+
+.home-marca p {
+  padding-left: 14px;
+  border-left: 1px solid rgba(209, 207, 202, 0.4);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.home-anos {
+  margin-top: 30px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.home-anos strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: 6rem;
+  line-height: 0.9;
+}
+
+.home-anos sup {
+  margin-left: 4px;
+  color: var(--logo);
+  font-size: 0.4em;
+  line-height: 0;
+  vertical-align: 0.9em;
+}
+
+.home-cidades {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(209, 207, 202, 0.28);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  word-spacing: 0.3em;
+}
+
+@media (max-width: 900px) {
   .home {
-    min-height: 75vh;
-    padding: 32px 16px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .logoTelaInicial {
-    width: clamp(320px, 40vw, 280px);
+  .home-painel {
+    width: 100%;
+    max-width: 360px;
   }
 }
 
+@media (max-width: 480px) {
+  .home-botoes {
+    flex-direction: column;
+  }
+
+  .home-painel {
+    padding: 24px 22px;
+  }
+
+  .home-anos {
+    margin-top: 24px;
+  }
+
+  .home-anos strong {
+    font-size: 5rem;
+  }
+}
