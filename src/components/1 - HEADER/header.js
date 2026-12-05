@@ -11,10 +11,8 @@ const links = [
   { id: "contato", texto: "Contato" },
 ];
 
-// Mesma largura do @media em header.css
 const TELA_LARGA = "(min-width: 1061px)";
 
-// Diz se a página já saiu do topo: é quando o header deixa de ser transparente
 function useRolou() {
   const [rolou, setRolou] = useState(false);
 
@@ -28,7 +26,6 @@ function useRolou() {
   return rolou;
 }
 
-// Seção que está passando pelo meio da tela
 function useSecaoAtual() {
   const [secao, setSecao] = useState("home");
 
@@ -84,7 +81,6 @@ function Header() {
     };
   }, [menuAberto]);
 
-  // Quem navega pelo teclado e sai do menu não fica com ele cobrindo a página
   function handleBlur(event) {
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) fecharMenu();
   }

@@ -6,7 +6,10 @@ function Footer() {
     return (
         <footer className="footer">
             <div className="conteudo containerFooter">
-                <img src={logo} alt="K.R.O" width="313" height="195" loading="lazy" />
+                <div className="footer-marca">
+                    <img src={logo} alt="K.R.O" width="313" height="195" loading="lazy" />
+                    <p>Estratégia contábil para decisões melhores.</p>
+                </div>
 
                 {unidades.map((unidade) => (
                     <div key={unidade.id}>

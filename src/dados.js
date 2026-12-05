@@ -1,7 +1,3 @@
-// Dados da empresa em um único lugar.
-// Mudou telefone, e-mail, endereço ou horário? Altere aqui e o site inteiro acompanha.
-// (O public/index.html repete alguns deles para o Google: atualize lá também.)
-
 const MENSAGEM_WHATS =
   "Olá! Gostaria de informações sobre os serviços de contabilidade. Pode me ajudar?";
 const ASSUNTO_EMAIL = "Contato via Site – K.R.O. Consultoria";

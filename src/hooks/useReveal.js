@@ -1,9 +1,5 @@
 import { useEffect } from "react";
 
-// Faz surgir os elementos marcados com data-reveal:
-// - data-reveal: sobe uma única vez. O que já está na tela ao abrir não é escondido.
-// - data-reveal="esquerda" ou "direita": vem do lado, e repete sempre que volta à tela.
-// Quem pede menos movimento no sistema operacional vê tudo parado.
 export function useReveal() {
   useEffect(() => {
     if (

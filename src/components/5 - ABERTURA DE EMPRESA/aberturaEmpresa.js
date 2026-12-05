@@ -1,8 +1,6 @@
 import './aberturaEmpresa.css'
 import { PiKeyThin, PiListChecksThin, PiUsersThreeThin, PiSignatureThin, PiMoneyWavyThin, PiEnvelopeSimpleThin, PiPhoneThin, PiIdentificationCardThin, PiFilesThin, PiFileTextThin, PiHandHeartThin, PiHouseLineThin, PiBriefcaseThin, PiBuildingsThin, PiUsersThin, PiCaretDoubleRightDuotone, PiArrowRight } from "react-icons/pi";
 import { unidades, linkWhats, whatsPrincipal } from "../../dados";
-import banner from "../../img/otimizadas/aberturaEmpresa-1920.webp"
-import bannerMenor from "../../img/otimizadas/aberturaEmpresa-1200.webp"
 
 const tipos = [
     { Icone: PiBriefcaseThin, sigla: "MEI", nome: "Microempreendedor Individual", socios: "Único empresário" },
@@ -16,7 +14,6 @@ const linkTipo = (sigla, nome) =>
 const listas = [
     {
         titulo: "Documentos pessoais",
-        Simbolo: PiIdentificationCardThin,
         itens: [
             { Icone: PiIdentificationCardThin, texto: "RG, CPF, CNH ou outro compatível" },
             { Icone: PiHouseLineThin, texto: "Comprovante de endereço residencial" },
@@ -28,7 +25,6 @@ const listas = [
     },
     {
         titulo: "Documentos da empresa",
-        Simbolo: PiBuildingsThin,
         itens: [
             { Icone: PiFilesThin, texto: "IPTU ou inscrição municipal" },
             { Icone: PiFileTextThin, texto: "Razão social da empresa" },
@@ -45,16 +41,12 @@ const listas = [
 function AberturaEmpresa() {
     return (
         <section id="documentos" className="aberturaEmpresas">
-            <div className="abertura-banner">
-                <img
-                    src={banner}
-                    srcSet={`${bannerMenor} 1200w, ${banner} 1920w`}
-                    sizes="(max-width: 768px) 600px, 100vw"
-                    alt=""
-                    loading="lazy"
-                />
-                <div className="conteudo">
-                    <h2>Documentos necessários para abertura de empresa</h2>
+            <div className="abertura-faixa">
+                <div className="conteudo abertura-topo">
+                    <div>
+                        <h2>Documentos necessários</h2>
+                        <p className="abertura-chamada">Para abertura de empresa</p>
+                    </div>
                     <p>Veja quais documentos são necessários para abrir sua empresa no Brasil.</p>
                 </div>
             </div>
@@ -75,11 +67,9 @@ function AberturaEmpresa() {
                 </ul>
 
                 <div className="abertura-listas">
-                    {listas.map(({ titulo, Simbolo, itens }) => (
+                    {listas.map(({ titulo, itens }) => (
                         <div key={titulo} className="abertura-lista" data-reveal>
-                            <Simbolo className="abertura-lista-simbolo" aria-hidden="true" />
                             <h3>{titulo}</h3>
-                            <p>{itens.length} itens</p>
                             <ul>
                                 {itens.map(({ Icone, texto }) => (
                                     <li key={texto}><Icone size={32} aria-hidden="true" /> {texto}</li>

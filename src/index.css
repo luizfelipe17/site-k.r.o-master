@@ -18,7 +18,6 @@
   font-display: swap;
 }
 
-/* Títulos de "Nossos Serviços": a Light engrossada pelo navegador, como no site original */
 @font-face {
   font-family: 'Josefin Sans Light';
   src: url('./fontes/JosefinSans/JosefinSans-Light.ttf') format('truetype');
@@ -32,6 +31,8 @@
   --ardosia-clara: #52636D;
   --logo: #D1CFCA;
   --nevoa: #EDF0F1;
+  --areia: #E5E3DE;
+  --areia-clara: #F6F5F2;
   --linha: #CFD6DA;
   --texto: #222C32;
   --branco: #FFFFFF;
@@ -60,7 +61,7 @@ html {
 }
 
 body {
-  background: var(--branco);
+  background: var(--areia-clara);
   color: var(--texto);
   font-family: var(--corpo);
   font-size: 1.0625rem;
@@ -107,13 +108,11 @@ svg {
   outline-offset: 3px;
 }
 
-/* Largura e margem lateral iguais em todas as seções */
 .conteudo {
   width: min(100% - 2 * clamp(20px, 5vw, 64px), 1200px);
   margin-inline: auto;
 }
 
-/* A Josefin assenta alta na linha: o padding extra no topo centraliza o texto */
 .botao {
   display: inline-flex;
   align-items: center;
@@ -164,6 +163,7 @@ svg {
 
 .header :focus-visible,
 .containerHome :focus-visible,
+.contato :focus-visible,
 .footer :focus-visible {
   outline-color: var(--logo);
 }
