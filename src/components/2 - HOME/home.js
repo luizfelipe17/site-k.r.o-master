@@ -18,7 +18,7 @@ function Home() {
             <div className="conteudo home">
                 <div className="home-texto">
                     <h1>Contabilidade de perto, para quem empreende</h1>
-                    <p>Abertura de empresa, MEI, impostos e INSS, com atendimento próximo, humanizado e transparente.</p>
+                    <p>Contabilidade | Tributários | Previdenciário – INSS</p>
                     <div className="home-botoes">
                         <a className="botao botao-claro" href="#servicos">Ver serviços</a>
                         <a className="botao botao-vazado" href="#documentos">Abrir uma empresa</a>

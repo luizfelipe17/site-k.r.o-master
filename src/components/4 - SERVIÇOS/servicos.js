@@ -83,7 +83,7 @@ function Servicos() {
                     <h2>Áreas de atuação</h2>
                     <p className="servicos-chamada">Nossos serviços</p>
                 </div>
-                <p>Atendimento para MEI, empresas, pessoa física, autônomos e aposentados.</p>
+                <p>Atendimento: MEI, ME e EPP | Pessoa Física | Autônomos | Aposentados</p>
             </div>
 
             {servicos.map(({ titulo, imagem, alt, itens, link }, indice) => {
